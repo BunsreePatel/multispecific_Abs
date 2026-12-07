@@ -257,13 +257,13 @@ plt.show()
 
 
 print(df.columns.tolist())
-# Run PCA on antibody feature groups and save component scores by Therapeutic Name.
+# Run PCA on HAC feature groups and save component scores by Therapeutic Name.
 df[[
     "Therapeutic",
     "Hydrophobicity_Score",
     "Aggregation_Score",
     "Charge_Score",
 ]].to_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Whole_mAb\Whole_mAb_PCA_scores.csv",
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Whole_mAb\Whole_mAb_HAC_PCA_scores.csv",
     index=False
 )

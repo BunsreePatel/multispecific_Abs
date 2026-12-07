@@ -826,3 +826,23 @@ plt.xlabel("Observation")
 plt.ylabel("TRP oxidation Score")
 plt.title("Derived TRP oxidation Score")
 plt.show()
+
+
+print(df.columns.tolist())
+# Run PCA on HSPTM feature groups and save component scores by Therapeutic Name.
+df[[
+    "Therapeutic",
+    "General_Structure_Score",
+    "ASN_deamidation_Score",
+    "ASP_isomerization_Score",
+    "CYS_oxidation_Score",
+    "Free_CYS_Score",
+    "GLN_deamidation_Score",
+    "HIS_oxidation_Score",
+    "MET_oxidation_Score",
+    "N_glycosylation_Score",
+    "TRP_oxidation_Score",
+]].to_csv(
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_scFv\Bispecific_scFv_HSPTM_PCA_scores.csv",
+    index=False
+)
