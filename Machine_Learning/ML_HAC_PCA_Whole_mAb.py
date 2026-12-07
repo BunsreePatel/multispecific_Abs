@@ -5,7 +5,7 @@ from sklearn.decomposition import PCA
 
 # Load data
 df = pd.read_csv(
-    r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\Whole_mAb\ML Practice_Structure_Based_HAC_Module_Whole_mAb.csv"
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Whole_mAb\ML Practice_Structure_Based_HAC_Module_Whole_mAb.csv"
 )
 
 # Verify successful load with some randomly selected records
@@ -254,3 +254,16 @@ plt.xlabel("Observation")
 plt.ylabel("Charge Score")
 plt.title("Derived Charge Score")
 plt.show()
+
+
+print(df.columns.tolist())
+# Run PCA on antibody feature groups and save component scores by Therapeutic Name.
+df[[
+    "Therapeutic",
+    "Hydrophobicity_Score",
+    "Aggregation_Score",
+    "Charge_Score",
+]].to_csv(
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Whole_mAb\Whole_mAb_PCA_scores.csv",
+    index=False
+)
