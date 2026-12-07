@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 
 # Load data
 df = pd.read_csv(
-    r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\Bispecific_mAb\ML Practice_Structure_Based_HSPTM_Module_Bispecific_mAb.csv"
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_mAb\ML Practice_Structure_Based_HSPTM_Module_Bispecific_mAb.csv"
 )
 
 print("Dataset shape:", df.shape)
