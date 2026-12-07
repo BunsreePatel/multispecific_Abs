@@ -23,7 +23,6 @@ print(df.isnull().sum())
 
 # Feature groups
 hydrophobicity_features = [
-    "Fab_Total_SASA",
     "Num_Hydrophobic_Patches",
     "Largest_Hydrophobic_Patch_Size",
     "Largest_Hydrophobic_Patch_SASA",
@@ -257,9 +256,10 @@ plt.show()
 
 
 print(df.columns.tolist())
-# Run PCA on HAC feature groups and save component scores by Therapeutic Name.
+# Run PCA on HAC feature groups and save component scores by Therapeutic.
 df[[
-    "Therapeutic Name",
+    "Therapeutic",
+    "Fab_Total_SASA",
     "Hydrophobicity_Score",
     "Aggregation_Score",
     "Charge_Score",

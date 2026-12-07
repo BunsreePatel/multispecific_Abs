@@ -768,7 +768,7 @@ plt.show()
 
 
 print(df.columns.tolist())
-# Run PCA on HSPTM feature groups and save component scores by Therapeutic Name.
+# Run PCA on HSPTM feature groups and save component scores by Therapeutic.
 df[[
     "Therapeutic",
     "General_Structure_Score",

@@ -19,7 +19,6 @@ PLOT_DPI = 100
 # -------------------- Feature groups --------------------
 
 hydrophobicity_features = [
-    "Fab_Total_SASA",
     "Num_Hydrophobic_Patches",
     "Largest_Hydrophobic_Patch_Size",
     "Largest_Hydrophobic_Patch_SASA",
