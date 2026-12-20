@@ -264,6 +264,52 @@ df[[
     "Aggregation_Score",
     "Charge_Score",
 ]].to_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\BiTE\BiTE_HAC_PCA_scores.csv",
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\BiTE\BiTE_HAC_PCA_Scores.csv",
     index=False
 )
+
+
+# -------------------- Post-PCA Score Verification & Plots --------------------
+
+score_features = [
+    "Hydrophobicity_Score",
+    "Aggregation_Score",
+    "Charge_Score"
+]
+
+required_columns = ["Therapeutic", "Fab_Total_SASA"] + score_features
+
+if df[required_columns].isnull().any().any():
+    raise ValueError("Missing values detected in PCA score export.")
+
+print("\n" + "=" * 80)
+print("DERIVED SCORE DESCRIPTIVE STATISTICS")
+print("=" * 80)
+print(df[score_features].describe().to_string())
+
+# Derived Score Distributions
+for feature in score_features:
+    plt.figure(figsize=(16, 12), dpi=100)
+    plt.hist(df[feature], bins=20, color="#040454", edgecolor="white")
+    plt.axvline(x=0, color="black", linestyle="--", linewidth=1)
+    plt.xlabel(feature)
+    plt.ylabel("Frequency")
+    plt.title(f"{feature} Distribution")
+    plt.tight_layout()
+    plt.show()
+
+# PCA Score Correlations
+print("\n" + "=" * 80)
+print("PCA SCORE CORRELATIONS")
+print("=" * 80)
+score_correlations = df[score_features].corr()
+print(score_correlations.to_string())
+
+plt.figure(figsize=(16, 12), dpi=100)
+plt.imshow(score_correlations, cmap="RdBu_r", interpolation="nearest", vmin=-1, vmax=1)
+plt.colorbar(label="Correlation")
+plt.xticks(range(len(score_correlations.columns)), score_correlations.columns, rotation=45, ha="right")
+plt.yticks(range(len(score_correlations.index)), score_correlations.index)
+plt.title("PCA Derived Score Correlations")
+plt.tight_layout()
+plt.show()
