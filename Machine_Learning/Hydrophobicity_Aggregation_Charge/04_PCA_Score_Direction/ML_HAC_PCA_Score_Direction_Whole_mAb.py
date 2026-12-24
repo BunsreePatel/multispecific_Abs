@@ -7,7 +7,7 @@ df = pd.read_csv(
 )
 
 pca_scores_df = pd.read_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Whole_mAb\Whole_mAb_HAC_PCA_Reviewed_Scores.csv"
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Whole_mAb\Whole_mAb_HAC_PCA_Scores.csv"
 )
 
 print("Dataset shape:", pca_scores_df.shape)
