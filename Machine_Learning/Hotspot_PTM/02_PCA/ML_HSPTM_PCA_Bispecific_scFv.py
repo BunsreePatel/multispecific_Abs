@@ -843,7 +843,7 @@ df[[
     "N_glycosylation_Score",
     "TRP_oxidation_Score",
 ]].to_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_scFv\Bispecific_scFv_HSPTM_PCA_scores.csv",
+    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_scFv\Bispecific_scFv_HSPTM_PCA_Scores.csv",
     index=False
 )
 

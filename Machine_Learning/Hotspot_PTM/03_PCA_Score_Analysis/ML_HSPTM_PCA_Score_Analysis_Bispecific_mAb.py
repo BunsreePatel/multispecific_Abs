@@ -161,6 +161,10 @@ for feature in score_features:
 
 z_score_columns = [f"{feature}_Z" for feature in score_features]
 
+# Equal weighting is currently applied to all 10 PCA score features.
+# Each feature contributes 10% to the composite HSPTM Z-score.
+# Feature-specific weighting may be explored in future model development.
+
 therapeutic_statistics["Composite_HSPTM_Z"] = therapeutic_statistics[z_score_columns].mean(axis=1)
 therapeutic_statistics["Composite_HSPTM_Percentile"] = (
     therapeutic_statistics["Composite_HSPTM_Z"].rank(pct=True) * 100
@@ -177,117 +181,6 @@ therapeutic_statistics.to_csv(
     r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_mAb\Bispecific_mAb_HSPTM_PCA_Score_Analysis_Therapeutic_Score_Statistics.csv",
     index=False
 )
-
-
-"""# -------------------- Visualize Scores Across Therapeutics --------------------
-
-for feature in score_features:
-
-    plt.figure(figsize=PLOT_SIZE, dpi=PLOT_DPI)
-
-    pca_scores_df.boxplot(
-        column=feature,
-        by="Therapeutic",
-        grid=False,
-        rot=90
-    )
-
-    plt.xlabel("Therapeutic")
-    plt.ylabel(feature)
-    plt.title(f"{feature} Across Therapeutics")
-    plt.suptitle("")
-
-    plt.tight_layout()
-    plt.show()"""
-
-
-# -------------------- Explore Relationships Between Scores --------------------
-
-score_comparisons = [
-    ("General_Structure_Score", "ASN_deamidation_Score"),
-    ("General_Structure_Score", "ASP_isomerization_Score"),
-    ("General_Structure_Score", "CYS_oxidation_Score"),
-    ("General_Structure_Score", "Free_CYS_Score"),
-    ("General_Structure_Score", "GLN_deamidation_Score"),
-    ("General_Structure_Score", "HIS_oxidation_Score"),
-    ("General_Structure_Score", "MET_oxidation_Score"),
-    ("General_Structure_Score", "N_glycosylation_Score"),
-    ("General_Structure_Score", "TRP_oxidation_Score"),
-    ("ASN_deamidation_Score", "ASP_isomerization_Score"),
-    ("ASN_deamidation_Score", "CYS_oxidation_Score"),
-    ("ASN_deamidation_Score", "Free_CYS_Score"),
-    ("ASN_deamidation_Score", "GLN_deamidation_Score"),
-    ("ASN_deamidation_Score", "HIS_oxidation_Score"),
-    ("ASN_deamidation_Score", "MET_oxidation_Score"),
-    ("ASN_deamidation_Score", "N_glycosylation_Score"),
-    ("ASN_deamidation_Score", "TRP_oxidation_Score"),
-    ("ASP_isomerization_Score", "CYS_oxidation_Score"),
-    ("ASP_isomerization_Score", "Free_CYS_Score"),
-    ("ASP_isomerization_Score", "GLN_deamidation_Score"),
-    ("ASP_isomerization_Score", "HIS_oxidation_Score"),
-    ("ASP_isomerization_Score", "MET_oxidation_Score"),
-    ("ASP_isomerization_Score", "N_glycosylation_Score"),
-    ("ASP_isomerization_Score", "TRP_oxidation_Score"),
-    ("CYS_oxidation_Score", "Free_CYS_Score"),
-    ("CYS_oxidation_Score", "GLN_deamidation_Score"),
-    ("CYS_oxidation_Score", "HIS_oxidation_Score"),
-    ("CYS_oxidation_Score", "MET_oxidation_Score"),
-    ("CYS_oxidation_Score", "N_glycosylation_Score"),
-    ("CYS_oxidation_Score", "TRP_oxidation_Score"),
-    ("Free_CYS_Score", "GLN_deamidation_Score"),
-    ("Free_CYS_Score", "HIS_oxidation_Score"),
-    ("Free_CYS_Score", "MET_oxidation_Score"),
-    ("Free_CYS_Score", "N_glycosylation_Score"),
-    ("Free_CYS_Score", "TRP_oxidation_Score"),
-    ("GLN_deamidation_Score", "HIS_oxidation_Score"),
-    ("GLN_deamidation_Score", "MET_oxidation_Score"),
-    ("GLN_deamidation_Score", "N_glycosylation_Score"),
-    ("GLN_deamidation_Score", "TRP_oxidation_Score"),
-    ("HIS_oxidation_Score", "MET_oxidation_Score"),
-    ("HIS_oxidation_Score", "N_glycosylation_Score"),
-    ("HIS_oxidation_Score", "TRP_oxidation_Score"),
-    ("MET_oxidation_Score", "N_glycosylation_Score"),
-    ("MET_oxidation_Score", "TRP_oxidation_Score"),
-    ("N_glycosylation_Score", "TRP_oxidation_Score")
-]
-
-for x_feature, y_feature in score_comparisons:
-
-    plt.figure(figsize=PLOT_SIZE, dpi=PLOT_DPI)
-
-    plt.scatter(
-        pca_scores_df[x_feature],
-        pca_scores_df[y_feature],
-        color="#040454",
-        alpha=0.7
-    )
-
-    combined_extremes = pd.concat([
-        pca_scores_df.nlargest(5, x_feature),
-        pca_scores_df.nlargest(5, y_feature),
-        pca_scores_df.nsmallest(5, x_feature),
-        pca_scores_df.nsmallest(5, y_feature)
-    ]).drop_duplicates(subset=["Therapeutic"])
-
-    for _, row in combined_extremes.iterrows():
-        plt.annotate(
-            row["Therapeutic"],
-            (row[x_feature], row[y_feature]),
-            xytext=(5, 5),
-            textcoords="offset points",
-            fontsize=8
-        )
-
-    plt.axhline(0, color="black", linestyle="--", linewidth=1)
-    plt.axvline(0, color="black", linestyle="--", linewidth=1)
-
-    plt.xlabel(x_feature)
-    plt.ylabel(y_feature)
-
-    plt.title(f"{x_feature} vs {y_feature}")
-
-    plt.tight_layout()
-    plt.show()
 
 
 # -------------------- Export PCA Score Analysis Results --------------------
