@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 # -------------------- Settings --------------------
 
@@ -9,9 +10,12 @@ TOP_N = 10
 
 # -------------------- Load PCA Results --------------------
 
-pca_scores_df = pd.read_csv(
+try:
+    pca_scores_df = pd.read_csv(
     r"C:\Users\meeko\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Scores.csv"
 )
+except OSError:
+    pca_scores_df = pd.read_csv(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Scores.csv")
 
 print("Dataset shape:", pca_scores_df.shape)
 
@@ -117,10 +121,18 @@ extreme_antibodies = pd.concat(
     ignore_index=True
 )
 
-extreme_antibodies.to_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Score_Analysis_Extreme_Antibodies.csv",
-    index=False
-)
+try:
+    extreme_antibodies.to_csv(
+        r"C:\Users\meeko\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Score_Analysis_Extreme_Antibodies.csv",
+        index=False
+    )
+except OSError:
+    Path(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\scFv").mkdir(parents=True, exist_ok=True)
+        
+    extreme_antibodies.to_csv(
+        r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Score_Analysis_Extreme_Antibodies.csv",
+        index=False
+    )
 
 
 # -------------------- Compare Antibody Score Distributions --------------------
@@ -177,10 +189,18 @@ therapeutic_statistics = therapeutic_statistics.sort_values(
 
 print(therapeutic_statistics.head(20).to_string(index=False))
 
-therapeutic_statistics.to_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Score_Analysis_Therapeutic_Score_Statistics.csv",
-    index=False
-)
+try:
+    therapeutic_statistics.to_csv(
+        r"C:\Users\meeko\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Score_Analysis_Therapeutic_Score_Statistics.csv",
+        index=False
+    )
+except OSError:
+    Path(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\scFv").mkdir(parents=True, exist_ok=True)
+        
+    therapeutic_statistics.to_csv(
+        r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\scFv\scFv_HSPTM_PCA_Score_Analysis_Therapeutic_Score_Statistics.csv",
+        index=False
+    )
 
 
 # -------------------- Export PCA Score Analysis Results --------------------
