@@ -3,11 +3,15 @@ import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 from sklearn.impute import SimpleImputer
+from pathlib import Path
 
 # Load data
-df = pd.read_csv(
+try:
+    df = pd.read_csv(
     r"C:\Users\meeko\OneDrive\Desktop\ML Practice\BiTE\ML Practice_Structure_Based_HSPTM_Module_BiTE.csv"
-)
+    )
+except OSError:
+    df = pd.read_csv(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\BiTE\ML Practice_Structure_Based_HSPTM_Module_BiTE.csv")
 
 # Verify successful load with some randomly selected records
 print(df.sample(min(5, len(df))))
@@ -769,22 +773,43 @@ plt.show()
 
 print(df.columns.tolist())
 # Run PCA on HSPTM feature groups and save component scores by Therapeutic.
-df[[
-    "Therapeutic",
-    "General_Structure_Score",
-    "ASN_deamidation_Score",
-    "ASP_isomerization_Score",
-    "CYS_oxidation_Score",
-    "Free_CYS_Score",
-    "GLN_deamidation_Score",
-    "HIS_oxidation_Score",
-    "MET_oxidation_Score",
-    "N_glycosylation_Score",
-    "TRP_oxidation_Score",
-]].to_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\BiTE\BiTE_HSPTM_PCA_Scores.csv",
-    index=False
-)
+
+try:
+    df[[
+        "Therapeutic",
+        "General_Structure_Score",
+        "ASN_deamidation_Score",
+        "ASP_isomerization_Score",
+        "CYS_oxidation_Score",
+        "Free_CYS_Score",
+        "GLN_deamidation_Score",
+        "HIS_oxidation_Score",
+        "MET_oxidation_Score",
+        "N_glycosylation_Score",
+        "TRP_oxidation_Score",
+    ]].to_csv(
+        r"C:\Users\meeko\OneDrive\Desktop\ML Practice\BiTE\BiTE_HSPTM_PCA_Scores.csv",
+        index=False
+    )
+
+except OSError:
+    Path(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\BiTE").mkdir(parents=True, exist_ok=True)
+    df[[
+        "Therapeutic",
+        "General_Structure_Score",
+        "ASN_deamidation_Score",
+        "ASP_isomerization_Score",
+        "CYS_oxidation_Score",
+        "Free_CYS_Score",
+        "GLN_deamidation_Score",
+        "HIS_oxidation_Score",
+        "MET_oxidation_Score",
+        "N_glycosylation_Score",
+        "TRP_oxidation_Score",   
+    ]].to_csv(
+        r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\BiTE\BiTE_HSPTM_PCA_Scores.csv",
+        index=False
+    )
 
 
 # -------------------- Post-PCA Score Verification & Plots --------------------

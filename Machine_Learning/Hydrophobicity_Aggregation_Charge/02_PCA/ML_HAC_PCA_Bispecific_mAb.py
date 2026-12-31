@@ -2,11 +2,15 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
+from pathlib import Path
 
 # Load data
-df = pd.read_csv(
+try:
+    df = pd.read_csv(
     r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_mAb\ML Practice_Structure_Based_HAC_Module_Bispecific_mAb.csv"
-)
+    )
+except OSError:
+    df = pd.read_csv(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\Bispecific_mAb\ML Practice_Structure_Based_HAC_Module_Bispecific_mAb.csv")
 
 # Verify successful load with some randomly selected records
 print(df.sample(min(5, len(df))))
@@ -257,16 +261,31 @@ plt.show()
 
 print(df.columns.tolist())
 # Run PCA on HAC feature groups and save component scores by Therapeutic.
-df[[
-    "Therapeutic",
-    "Fab_Total_SASA",
-    "Hydrophobicity_Score",
-    "Aggregation_Score",
-    "Charge_Score",
-]].to_csv(
-    r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_mAb\Bispecific_mAb_HAC_PCA_Scores.csv",
-    index=False
-)
+
+try:
+    df[[
+        "Therapeutic",
+        "Fab_Total_SASA",
+        "Hydrophobicity_Score",
+        "Aggregation_Score",
+        "Charge_Score",
+    ]].to_csv(
+        r"C:\Users\meeko\OneDrive\Desktop\ML Practice\Bispecific_mAb\Bispecific_mAb_HAC_PCA_Scores.csv",
+        index=False
+    )
+
+except OSError:
+    Path(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\Bispecific_mAb").mkdir(parents=True, exist_ok=True)
+    df[[
+        "Therapeutic",
+        "Fab_Total_SASA",
+        "Hydrophobicity_Score",
+        "Aggregation_Score",
+        "Charge_Score",
+    ]].to_csv(
+            r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\Bispecific_mAb\Bispecific_mAb_HAC_PCA_Scores.csv",
+            index=False
+        )
 
 
 # -------------------- Post-PCA Score Verification & Plots --------------------
