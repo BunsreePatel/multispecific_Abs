@@ -17,6 +17,7 @@ try:
 except OSError:
     pca_scores_df = pd.read_csv(r"C:\Users\bunsr\OneDrive\Bunsree\OneDrive\Desktop\ML Practice\Whole_mAb\Whole_mAb_HSPTM_PCA_Scores.csv")
 
+
 print("Dataset shape:", pca_scores_df.shape)
 
 print("\nFirst 5 rows:")
